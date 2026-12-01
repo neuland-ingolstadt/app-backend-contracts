@@ -19,7 +19,7 @@
     <dependency>
       <groupId>io.quarkus.resteasy.reactive</groupId>
       <artifactId>resteasy-reactive-common</artifactId>
-      <version>4.0.0</version>
+      <version>4.0.1</version>
       <scope>provided</scope>
     </dependency>
     <dependency>

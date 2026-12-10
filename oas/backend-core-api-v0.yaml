@@ -487,6 +487,16 @@ components:
           examples:
             - 'https://website.com/image.png'
 
+        dismissible:
+          type: boolean
+          default: true
+          description: Whether the announcement can be dismissed by the user
+
+        icon:
+          $ref: '#/components/schemas/AnnouncementIconEnum'
+          default: INFO
+          description: Icon style used when displaying the announcement
+
     AnnouncementCreateRequest:
       allOf:
         - $ref: '#/components/schemas/AnnouncementWrite'
@@ -530,6 +540,12 @@ components:
         imageUrl:
           type: [ string, 'null' ]
           format: uri
+
+        dismissible:
+          type: boolean
+
+        icon:
+          $ref: '#/components/schemas/AnnouncementIconEnum'
 
     AnnouncementContent:
       type: object
@@ -629,6 +645,14 @@ components:
         - STUDENT
         - EMPLOYEE
         - GUEST
+
+    AnnouncementIconEnum:
+      type: string
+      description: Icon style used when displaying the announcement
+      enum:
+        - INFO
+        - WARNING
+        - CRITICAL
 
     LanguageEnum:
       type: string

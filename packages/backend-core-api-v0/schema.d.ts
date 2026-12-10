@@ -222,6 +222,16 @@ export interface components {
              * @example https://website.com/image.png
              */
             imageUrl?: string | null;
+            /**
+             * @description Whether the announcement can be dismissed by the user
+             * @default true
+             */
+            dismissible: boolean;
+            /**
+             * @description Icon style used when displaying the announcement
+             * @default INFO
+             */
+            icon: components["schemas"]["AnnouncementIconEnum"];
         };
         AnnouncementCreateRequest: components["schemas"]["AnnouncementWrite"];
         AnnouncementPatchRequest: {
@@ -237,6 +247,8 @@ export interface components {
             url?: string | null;
             /** Format: uri */
             imageUrl?: string | null;
+            dismissible?: boolean;
+            icon?: components["schemas"]["AnnouncementIconEnum"];
         };
         AnnouncementContent: {
             /**
@@ -299,6 +311,11 @@ export interface components {
          * @enum {string}
          */
         UserKindEnum: "STUDENT" | "EMPLOYEE" | "GUEST";
+        /**
+         * @description Icon style used when displaying the announcement
+         * @enum {string}
+         */
+        AnnouncementIconEnum: "INFO" | "WARNING" | "CRITICAL";
         /**
          * @description Supported language
          * @enum {string}
